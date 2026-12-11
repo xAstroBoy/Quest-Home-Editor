@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quest Home Editor</title>
+<meta name="description" content="Load an old Meta Quest home, edit it, and cook it into a modern environment APK — signed and installed onto your Quest in one click.">
+<link rel="icon" href="app.png">
+<style>
+  :root { --bg:#0d0f14; --card:#161a22; --line:#252b36; --fg:#e8eaed; --dim:#9aa0a8; --accent:#2fb3ff; --accent2:#ffc83d; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  a { color:#7cc9ff; }
+  .wrap { max-width:960px; margin:0 auto; padding:0 20px; }
+  header { padding:64px 0 40px; background:radial-gradient(1200px 400px at 50% -100px, #0b5e9a55, transparent); }
+  .brand { display:flex; align-items:center; gap:18px; }
+  .brand img { width:80px; height:80px; border-radius:18px; }
+  h1 { font-size:clamp(28px,5vw,44px); margin:0; line-height:1.15; }
+  .tag { color:var(--dim); margin:14px 0 26px; font-size:18px; max-width:720px; }
+  .btns { display:flex; flex-wrap:wrap; gap:12px; }
+  .btn { display:inline-block; padding:11px 20px; border-radius:10px; text-decoration:none; font-weight:600; color:#04121c; background:var(--accent); }
+  .btn.alt { background:transparent; border:1px solid var(--line); color:var(--fg); }
+  h2 { margin:48px 0 16px; font-size:24px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 18px 14px; }
+  .card h3 { margin:0 0 6px; font-size:17px; }
+  .card p { margin:0; color:var(--dim); font-size:15px; }
+  ol { padding-left:22px; } li { margin:6px 0; }
+  code { background:#1e2430; padding:2px 6px; border-radius:6px; font-size:14px; }
+  .note { border-left:3px solid var(--accent2); padding:4px 14px; color:var(--dim); }
+  .video { display:block; max-width:480px; margin-top:8px; border-radius:12px; overflow:hidden; border:1px solid var(--line); }
+  .video img { width:100%; display:block; }
+  table { border-collapse:collapse; width:100%; font-size:15px; }
+  td { padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; } td:first-child { white-space:nowrap; }
+  footer { color:var(--dim); font-size:14px; padding:48px 0 40px; border-top:1px solid var(--line); margin-top:56px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><img src="app.png" alt=""><h1>Quest Home Editor</h1></div>
+    <p class="tag">Port old Meta Quest homes to today's Quest. Load a V79-era home, walk around it, edit it like a tiny Blender, then cook it into a modern environment APK — signed and installed onto your Quest 2, 3 or Pro in one click.</p>
+    <div class="btns">
+      <a class="btn" href="https://github.com/xAstroBoy/Quest-Home-Editor/releases/latest">Download</a>
+      <a class="btn alt" href="https://github.com/xAstroBoy/Quest-Home-Editor/wiki">Wiki</a>
+      <a class="btn alt" href="https://discord.gg/cXnc4pQz7A">Discord</a>
+      <a class="btn alt" href="https://github.com/xAstroBoy/Quest-Home-Editor">Source code</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <h2>What it does</h2>
+  <div class="grid">
+    <div class="card"><h3>Faithful renderer</h3><p>A Vulkan replica of Meta's home renderer: lightmaps, materials, node, skeletal and UV animation, audio.</p></div>
+    <div class="card"><h3>Scene editor</h3><p>Move, add and remove meshes, colliders, chairs, spawns and navmesh; import glTF / GLB models.</p></div>
+    <div class="card"><h3>One-click cook</h3><p>Turn the home into an HSL environment APK, sign it and install it — no root needed.</p></div>
+    <div class="card"><h3>Logcat built in</h3><p>If the headset rejects a port, the Logcat tab shows exactly why and exports a report.</p></div>
+  </div>
+
+  <h2>Port a home in two minutes</h2>
+  <ol>
+    <li>Put <code>adb</code> next to the editor. Headset in Developer Mode, USB debugging accepted.</li>
+    <li>Drag the old home (<code>env.apk</code>, <code>.gltf.ovrscene</code> or <code>.opa</code>) onto the window.</li>
+    <li>Open the <b>Cook</b> tab and press <b>COOK + SIGN + INSTALL</b>.</li>
+    <li>Put the headset on.</li>
+  </ol>
+  <p class="note">Give the home something to stand on: keep <b>Auto floor collision</b> on, or add a navmesh or box collider — the editor warns you before a cook with no collision.</p>
+
+  <h2>Downloads</h2>
+  <table>
+    <tr><td>Windows</td><td><code>Quest-Home-Editor-windows-x64.exe</code> or the <code>.zip</code> with the command-line cooker</td></tr>
+    <tr><td>Linux</td><td><code>.AppImage</code>, or the binary / <code>.tar.gz</code> with the cooker</td></tr>
+    <tr><td>macOS</td><td><code>.dmg</code> for Apple Silicon and Intel, MoltenVK bundled</td></tr>
+  </table>
+  <p>A GPU with Vulkan support is required.</p>
+
+  <h2>Video guide</h2>
+  <a class="video" href="https://www.youtube.com/watch?v=m8XBqsU6-NU"><img src="https://i.ytimg.com/vi/m8XBqsU6-NU/hqdefault.jpg" alt="We Officially Got Custom Quest Homes Back — The Mysticle"></a>
+
+  <h2>Related</h2>
+  <p><a href="https://xastroboy.github.io/vrshell-aio-patcher/">VrShell AIO</a> — Quest Home patcher and dock fixes &nbsp;·&nbsp; <a href="https://xastroboy.github.io/quest-advanced-settings/">Quest Advanced Settings</a> — height, play space and a root system panel for every game.</p>
+</main>
+<footer><div class="wrap">Research project, shared as-is. Open source under the MIT License. Not affiliated with Meta.</div></footer>
+</body>
+</html>
