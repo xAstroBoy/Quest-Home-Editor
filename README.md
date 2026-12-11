@@ -172,9 +172,13 @@ cmake --build build --target questhomeeditor hsl_cook
   ~1.3× faster cooks.
 - Keep `third_party/fonts/` reachable from the binary (the packaged builds bundle it as `fonts/`);
   the UI also falls back to your OS system fonts.
-- CI (`.github/workflows/build.yml`) builds the editor and CLI cooker on every platform, runs any
-  CTest tests registered by the project, and is the only workflow that attaches artifacts to `v*`
-  tag releases.
+- CI (`.github/workflows/build.yml`) builds the editor and CLI cooker on Windows, Linux, and
+  macOS (Apple Silicon and Intel), runs the registered CTest tests, and checks that PhysX is
+  linked into the release binaries. Push a `v*` tag to publish all platform packages together.
+  The workflow can also be run manually to get build artifacts without publishing a release.
+- A GitLab mirror ([gitlab.com/xAstroBoy/Quest-Home-Editor](https://gitlab.com/xAstroBoy/Quest-Home-Editor))
+  runs the same four platform builds through `.gitlab-ci.yml`; `release-gitlab.bat v0.10.24`
+  pushes a tag there, waits for CI, and checks that all seven downloadable assets appear.
 
 ## Sign a shared APK (no re-cook)
 

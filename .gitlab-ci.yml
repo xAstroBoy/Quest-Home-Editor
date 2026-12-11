@@ -1,0 +1,92 @@
+# GitLab counterpart of .github/workflows/build.yml.
+# Both macOS jobs require GitLab's hosted macOS entitlement.
+# Intel builds run under Rosetta on a hosted Apple Silicon runner.
+stages: [build, release]
+
+workflow:
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^v/'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+
+variables:
+  GIT_SUBMODULE_STRATEGY: none
+  HOMEBREW_NO_AUTO_UPDATE: '1'
+  GLAB_ENABLE_CI_AUTOLOGIN: 'true'
+
+.build_artifacts:
+  stage: build
+  artifacts:
+    when: always
+    name: '$CI_JOB_NAME-$CI_COMMIT_REF_SLUG'
+    paths:
+      - dist/
+      - ci-logs/
+    expire_in: 30 days
+
+windows-x64:
+  extends: .build_artifacts
+  tags: [saas-windows-medium-amd64]
+  script:
+    - '& powershell -NoProfile -ExecutionPolicy Bypass -File QuestHomeEditor/scripts/ci_windows.ps1'
+
+linux-x64:
+  extends: .build_artifacts
+  image: ubuntu:22.04
+  tags: [saas-linux-medium-amd64]
+  before_script:
+    - apt-get update
+    - DEBIAN_FRONTEND=noninteractive apt-get install -y build-essential cmake ninja-build git curl python3 xorg-dev libwayland-dev libxkbcommon-dev libvulkan-dev clang
+  script:
+    - bash QuestHomeEditor/scripts/ci_unix.sh linux-x64
+
+macos-arm64:
+  extends: .build_artifacts
+  tags: [saas-macos-medium-m1]
+  image: macos-15-xcode-16
+  script:
+    - bash QuestHomeEditor/scripts/ci_unix.sh macos-arm64
+
+macos-x64:
+  extends: .build_artifacts
+  tags: [saas-macos-medium-m1]
+  image: macos-15-xcode-16
+  script:
+    - bash QuestHomeEditor/scripts/ci_macos_intel.sh
+
+publish-release:
+  stage: release
+  image: registry.gitlab.com/gitlab-org/cli:latest
+  tags: [saas-linux-small-amd64]
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^v/'
+  needs:
+    - job: windows-x64
+      artifacts: true
+    - job: linux-x64
+      artifacts: true
+    - job: macos-arm64
+      artifacts: true
+    - job: macos-x64
+      artifacts: true
+  script:
+    - test -f dist/Quest-Home-Editor-windows-x64.exe
+    - test -f dist/Quest-Home-Editor-windows-x64.zip
+    - test -f dist/Quest-Home-Editor-linux-x64
+    - test -f dist/Quest-Home-Editor-linux-x64.tar.gz
+    - test -f dist/Quest-Home-Editor-linux-x64.AppImage
+    - test -f dist/Quest-Home-Editor-macos-arm64.dmg
+    - test -f dist/Quest-Home-Editor-macos-x64.dmg
+    - >-
+      glab release create "$CI_COMMIT_TAG"
+      --name "Quest Home Editor $CI_COMMIT_TAG"
+      --notes "Built and tested on Windows, Linux, macOS Apple Silicon, and macOS Intel. PhysX collision cooking enabled in every package."
+      --use-package-registry
+      dist/Quest-Home-Editor-windows-x64.exe
+      dist/Quest-Home-Editor-windows-x64.zip
+      dist/Quest-Home-Editor-linux-x64
+      dist/Quest-Home-Editor-linux-x64.tar.gz
+      dist/Quest-Home-Editor-linux-x64.AppImage
+      dist/Quest-Home-Editor-macos-arm64.dmg
+      dist/Quest-Home-Editor-macos-x64.dmg

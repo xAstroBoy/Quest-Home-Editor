@@ -79,3 +79,6 @@ cooker/unlitskinneddistancefade.bin
 cooker/unlitspritesheetflipbookadditive.surface.bin
 cooker/ref_skinned_mesh.bin
 cooker/waterflipbook.*
+
+# Per-machine MCP and device configuration
+.mcp.json
